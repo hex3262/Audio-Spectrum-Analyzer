@@ -16,6 +16,7 @@
 #define ROW_YELLOW 9
 #define COLUMNS 42
 #define ALLCOLUMNS 44
+#define LEFTMARGIN ((ALLCOLUMNS - COLUMNS) / 2)
 #define DATA_PIN 9
 #define STROBE_PIN 2
 #define RESET_PIN 7
@@ -138,9 +139,9 @@ int getLEDIndex(uint8_t band, uint8_t row) {
     return 0;
  
   if (row % 2 == 0)
-    physicalBand = (COLUMNS - 1) - band + (MATRIXROWS - COLUMNS);
+    physicalBand = (COLUMNS - 1) - band + (MATRIXROWS - COLUMNS) - LEFTMARGIN;
   else
-    physicalBand = band;
+    physicalBand = band + LEFTMARGIN;
   
   return (row * MATRIXROWS) + physicalBand;
 }
