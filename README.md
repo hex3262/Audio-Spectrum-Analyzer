@@ -29,3 +29,13 @@ A circuit board was designed using KiCad, and all manufacturing files are provid
 
 ![PCB of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips](/pictures/Audio-Analyzer2-PCB.png)
 
+## Required patch
+Since this project requires all six timers on the Arduino Mega, including
+timer0, but timer0 is used by some timing functions such as micros() and
+delayMicroseconds(), these functions cannot be used here. In addition, all
+libraries must be checked and, if necessary, modified to prevent the use of
+timer0. In the case of this project, this only applied to the Adafruit_NeoPixel
+library, to which the patch at
+https://github.com/adafruit/Adafruit_NeoPixel/compare/master...hex3262:Adafruit_NeoPixel:master
+must be applied. Once this is taken into account, the interrupt for [timer0 can
+be disabled](/arduino/audioanalyzer42.ino#L229), and timer0 can be used freely.
