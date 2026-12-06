@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 //#define VERBOSE
+#define RAINBOW
 
 #define ROWS 11
 #define ALLROWS 11
@@ -32,7 +33,6 @@
 #define DECAY_FRAMES 2    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
 #define NOISE_MARGIN 25   // Extra headroom above idle DC offset + filter bleed
 #define DB_PER_LED 2.0    // 2.0 dB/LED = 22 dB range (matches MSGEQ7 stopband!)
-#define RAINBOW
 
 struct Point {
   char x, y;
@@ -68,17 +68,26 @@ int noiseFloor[TOTAL_BANDS];
 
 #ifdef RAINBOW
 struct colortuple rainbow[42] = {
-  { 255,   0,   0 }, { 255,  36,   0 }, { 255,  73,   0 }, { 255, 109,   0 }, { 255, 146,   0 }, { 255, 182,   0 }, { 255, 219,   0 },
-  { 255, 255,   0 }, { 219, 255,   0 }, { 182, 255,   0 }, { 146, 255,   0 }, { 109, 255,   0 }, {  73, 255,   0 }, {  36, 255,   0 },
-  {   0, 255,   0 }, {   0, 255,  36 }, {   0, 255,  73 }, {   0, 255, 109 }, {   0, 255, 146 }, {   0, 255, 182 }, {   0, 255, 219 },
-  {   0, 255, 255 }, {   0, 219, 255 }, {   0, 182, 255 }, {   0, 146, 255 }, {   0, 109, 255 }, {   0,  73, 255 }, {   0,  36, 255 },
-  {   0,   0, 255 }, {  36,   0, 255 }, {  73,   0, 255 }, { 109,   0, 255 }, { 146,   0, 255 }, { 182,   0, 255 }, { 219,   0, 255 },
-  { 255,   0, 255 }, { 255,   0, 219 }, { 255,   0, 182 }, { 255,   0, 146 }, { 255,   0, 109 }, { 255,   0,  73 }, { 255,   0,  36 }
+ { 174,  45,  77},  { 180,  45,  64},  { 183,  46,  51},  { 183,  47,  40},  { 182,  49,  31},  { 177,  51,  23},  { 171,  55,  17},
+ { 162,  58,  12},  { 152,  63,   8},  { 140,  67,   6},  { 126,  72,   5},  { 112,  77,   5},  {  98,  82,   6},  {  83,  87,   9},
+ {  68,  92,  13},  {  54,  97,  18},  {  41, 101,  25},  {  29, 104,  33},  {  19, 106,  43},  {  10, 108,  55},  {   3, 109,  67},
+ {   0, 109,  81},  {   0, 108,  96},  {   0, 107, 112},  {   0, 104, 128},  {   0, 102, 144},  {   0,  98, 159},  {   5,  95, 173},
+ {  13,  90, 185},  {  22,  86, 194},  {  32,  81, 200},  {  43,  76, 203},  {  55,  72, 202},  {  68,  68, 198},  {  82,  64, 191},
+ {  96,  60, 181},  { 109,  57, 169},  { 123,  54, 155},  { 136,  51, 139},  { 148,  49, 124},  { 158,  47, 108},  { 167,  46,  92}
 };
+
+void dimRainbow() {
+  for (uint8_t i = 0; i < 42; i++) {
+    rainbow[i].r /= 2;
+    rainbow[i].g /= 2;
+    rainbow[i].b /= 2;
+  }
+}
+
 void setrgb(int row, int column, int *r, int *g, int *b) {
-  int rainbowred = rainbow[column].r / 2;
-  int rainbowgreen = rainbow[column].g / 2;
-  int rainbowblue = rainbow[column].b / 2;
+  int rainbowred = rainbow[column].r;
+  int rainbowgreen = rainbow[column].g;
+  int rainbowblue = rainbow[column].b;
 
   if (row < ROW_YELLOW) {
     *r = rainbowred;
@@ -241,20 +250,8 @@ void setup() {
   delay(500);
   Serial.println();
 
-#ifdef RAINBOWLUMINANCE
-  float luma, factor;
-
-  for (uint8_t i = 0; i < 42; i++) {
-    float red = (float) rainbow[i].r / 255.0; 
-    float green = (float) rainbow[i].g / 255.0; 
-    float blue = (float) rainbow[i].b / 255.0; 
-    luma = (0.2126 * red + 0.7152 * green + 0.0722 * blue);
-    factor = 33.0 / luma;
-    rainbow[i].r = (int) (red * factor);
-    rainbow[i].g = (int) (green * factor);
-    rainbow[i].b = (int) (blue * factor);
-    Serial.print(rainbow[i].r); Serial.print(", "); Serial.println(factor, 2);
-  }
+#ifdef RAINBOW
+  dimRainbow();
 #endif
 
   pinMode(MODE_PIN, INPUT_PULLUP);
