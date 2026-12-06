@@ -13,7 +13,10 @@ When the Arduino Mega starts up, the calculated center [frequencies of the
 bandpass filters](/data/python-frequency-array.json) and the [corresponding chip
 numbers](/data/python-chipno-array.json) are output via the serial port in JSON
 format, which are used by a [Python utility](/utilities/showbands.py) to plot
-the frequency response curves of all 42 bandpass filters.
+the frequency response curves of all 42 bandpass filters. Download the SVG file
+and display it locally to make the SVG interactive so that the display of
+individual chip-related filter curves can be toggled (Git prevents code included
+in SVG files from being executed).
 
 ![A total of 42 band pass filters realized by six MSGEQ7 chips](/graphics/bandpasscurves.svg)
 
