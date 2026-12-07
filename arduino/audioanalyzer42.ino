@@ -18,8 +18,8 @@
 #define MATRIXCOLS 22
 #define ROW_RED 20
 #define ROW_YELLOW 18
-#define DECAY_FRAMES 1    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
-#define HOLD_FRAMES 6    // ~300 ms hold at ~25 ms/frame
+#define DECAY_FRAMES 0    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
+#define HOLD_FRAMES 4    // ~300 ms hold at ~25 ms/frame
 #define DB_PER_LED 1.0    // 1.0 dB/LED = 22 dB range (matches MSGEQ7 stopband!)
 #define LOOPDELAY 1
 #else
