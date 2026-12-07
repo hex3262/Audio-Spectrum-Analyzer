@@ -39,3 +39,19 @@ library, to which the patch at
 https://github.com/adafruit/Adafruit_NeoPixel/compare/master...hex3262:Adafruit_NeoPixel:master
 must be applied. Once this is taken into account, the interrupt for [timer0 can
 be disabled](/arduino/audioanalyzer42.ino#L229), and timer0 can be used freely.
+
+## LED columns in rainbow colors
+It was decided to display the spectrum in flowing rainbow colors similar to
+what some commercial audio spectrum analyzers offer. However, this proved to be
+less straightforward than initially assumed, since the obvious approach - using
+the seven colors of the rainbow, creating linear color transitions between them,
+and distributing them evenly across the 42 frequency bands - did not produce the
+desired result. Some approaches failed because the blue LEDs were too dim;
+others produced a few rigid color bands without delivering the smooth color
+transitions of a real rainbow. Ultimately, a relatively sophisticated approach
+was chosen: In a first step, an Okhsv color space based on Björn Ottosson’s
+model was generated and converted to RGB. The result was then corrected for
+luminance and compressed. The [Rainbow Color
+Generator](/utilites/buildrainbow.cpp) is written in C++ and returns a
+statically initialized list of 42 color tuples in C syntax, which simply needs
+to be inserted into the Arduino sketch.
