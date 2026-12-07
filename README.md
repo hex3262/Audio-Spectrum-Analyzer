@@ -52,6 +52,6 @@ transitions of a real rainbow. Ultimately, a relatively sophisticated approach
 was chosen: In a first step, an Okhsv color space based on Björn Ottosson’s
 model was generated and converted to RGB. The result was then corrected for
 luminance and compressed. The [Rainbow Color
-Generator](/utilites/buildrainbow.cpp) is written in C++ and returns a
+Generator](/utilities/buildrainbow.cpp) is written in C++ and returns a
 statically initialized list of 42 color tuples in C syntax, which simply needs
-to be inserted into the Arduino sketch.
+to be inserted into the [Arduino sketch](/arduino/audioanalyzer42.ino#L84).
