@@ -9,12 +9,30 @@
 #include <stdint.h>
 
 //#define VERBOSE
+//#define MATRIX44x22
 #define RAINBOW
 
+#ifdef MATRIX44x22
+#define ROWS 22
+#define ALLROWS 22
+#define MATRIXCOLS 22
+#define ROW_RED 20
+#define ROW_YELLOW 18
+#define DECAY_FRAMES 1    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
+#define HOLD_FRAMES 6    // ~300 ms hold at ~25 ms/frame
+#define DB_PER_LED 1.0    // 1.0 dB/LED = 22 dB range (matches MSGEQ7 stopband!)
+#define LOOPDELAY 1
+#else
 #define ROWS 11
 #define ALLROWS 11
+#define MATRIXCOLS 11
 #define ROW_RED 10
 #define ROW_YELLOW 9
+#define DECAY_FRAMES 2    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
+#define HOLD_FRAMES 12    // ~300 ms hold at ~25 ms/frame
+#define DB_PER_LED 2.0    // 2.0 dB/LED = 22 dB range (matches MSGEQ7 stopband!)
+#define LOOPDELAY 5
+#endif
 #define COLUMNS 42
 #define ALLCOLUMNS 44
 #define LEFTMARGIN ((ALLCOLUMNS - COLUMNS) / 2)
@@ -24,15 +42,11 @@
 #define MODE_PIN 4
 #define NUMPIXELS ROWS * ALLCOLUMNS
 #define MATRIXROWS 44
-#define MATRIXCOLS 11
 #define NOISE 135
 #define BANDS 7
 #define CHIPS (COLUMNS / BANDS)
 #define TOTAL_BANDS (CHIPS * BANDS)
-#define HOLD_FRAMES 12    // ~300 ms hold at ~25 ms/frame
-#define DECAY_FRAMES 2    // Drop 1 LED every ~50 ms (60 dB/s decay rate)
 #define NOISE_MARGIN 25   // Extra headroom above idle DC offset + filter bleed
-#define DB_PER_LED 2.0    // 2.0 dB/LED = 22 dB range (matches MSGEQ7 stopband!)
 
 struct Point {
   char x, y;
@@ -139,11 +153,11 @@ int getLEDIndex(uint8_t band, uint8_t row) {
   if (band >= MATRIXROWS || row >= MATRIXCOLS)
     return 0;
  
-  if (row % 2 == 0)
+  if (row % 2 == (row >= 11) ? 1 : 0)
     physicalBand = (COLUMNS - 1) - band + (MATRIXROWS - COLUMNS) - LEFTMARGIN;
   else
     physicalBand = band + LEFTMARGIN;
-  
+
   return (row * MATRIXROWS) + physicalBand;
 }
 
@@ -380,6 +394,6 @@ void loop() {
 
   sortAnalogValues();
   updateLEDMatrix();
-  _delay_ms(5);
+  _delay_ms(LOOPDELAY);
 }
 
