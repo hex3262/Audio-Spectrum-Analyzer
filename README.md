@@ -25,7 +25,12 @@ in SVG files from being executed).
 ![A total of 42 band pass filters realized by six MSGEQ7 chips](/graphics/bandpasscurves.svg)
 
 ## PCB
-A circuit board was designed using KiCad, and all manufacturing files are provided in ODB++ format.
+A circuit board for an Arduino Mega shield was designed using KiCad, and all
+manufacturing files are provided in ODB++ format. Sourcing the components and
+assembling the circuit board goes largely without a hitch; however, one
+challenge is obtaining MSGEQ7 filter chips, as unscrupulous dealers often sell
+counterfeit devices. It is therefore best to avoid suspiciously low-priced
+offers and instead purchase the components from established, reputable dealers.
 
 ![PCB of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips](/pictures/Audio-Analyzer2-PCB.png)
 
