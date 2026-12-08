@@ -9,6 +9,7 @@
 #include <stdint.h>
 
 //#define VERBOSE
+//#define LEDTEST
 //#define MATRIX44x22
 #define RAINBOW
 
@@ -339,9 +340,27 @@ void setup() {
   pinMode(DATA_PIN, OUTPUT);
   pixels.setBrightness(10); // set Brightness
   pixels.begin();
-  pixels.show();
   pinMode(STROBE_PIN, OUTPUT);
   pinMode(RESET_PIN, OUTPUT);
+#ifdef LEDTEST
+  for (int i = 0; i < NUMPIXELS; i++) {
+    uint8_t colno;
+    if (((i / ALLCOLUMNS) % 2) == (i >= (ALLCOLUMNS * 11) ? 0 : 1))
+      colno = (i % ALLCOLUMNS);
+    else
+      colno = (ALLCOLUMNS - 1) - (i % ALLCOLUMNS);
+    if (colno == 0 || colno == ALLCOLUMNS - 1) {
+      pixels.setPixelColor(i, pixels.Color(100, 100, 100));
+    } else {
+      colno -= LEFTMARGIN;
+      pixels.setPixelColor(i, pixels.Color(rainbow[colno].r, rainbow[colno].g, rainbow[colno].b));
+    }
+  }
+  pixels.show();
+  _delay_ms(2000);
+  pixels.clear();
+  pixels.show();
+#endif
 }
 
 void loop() {
