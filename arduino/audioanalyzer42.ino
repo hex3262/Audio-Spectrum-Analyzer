@@ -130,14 +130,8 @@ void setrgb(int row, int column, int *r, int *g, int *b) {
 
 void sortAnalogValues() {
   int raw;
-  int total_bands;
 
-  if (mode21Bands)
-    total_bands = TOTAL_BANDS / 2;
-  else
-    total_bands = TOTAL_BANDS;
-
-  for (uint8_t i = 0; i < total_bands; i++) {
+  for (uint8_t i = 0; i < TOTAL_BANDS; i++) {
     uint8_t sourceChip = dynamicFilterMap[i].chipID;
     uint8_t sourceBand = dynamicFilterMap[i].bandID;
     raw = rawValues[sourceChip][sourceBand];
@@ -215,38 +209,38 @@ void setupClocks() {
   // 1. Timer 5A on Pin 46
   TCCR5A = _BV(COM5A0);
   TCCR5B = _BV(WGM52) | _BV(CS50);
-  chipTops[0] = 185;
+  chipTops[0] = mode21Bands ? 152: 185;
   OCR5A = chipTops[0];
 
   // 2. Timer 4A on Pin 6
   TCCR4A = _BV(COM4A0);
   TCCR4B = _BV(WGM42) | _BV(CS40);
-  chipTops[1] = mode21Bands ? 185 : 116;
+  chipTops[1] = mode21Bands ? 152 : 116;
   OCR4A = chipTops[1];
 
   // 3. Timer 3A on Pin 5
   TCCR3A = _BV(COM3A0);
   TCCR3B = _BV(WGM32) | _BV(CS30);
-  chipTops[2] = 85;
+  chipTops[2] = mode21Bands ? 80 : 85;
   OCR3A = chipTops[2];
 
   // 4. Timer 1A on Pin 11
   TCCR1A = _BV(COM1A0);
   TCCR1B = _BV(WGM12) | _BV(CS10);
-  chipTops[3] = mode21Bands ? 85 : 53;
+  chipTops[3] = mode21Bands ? 80 : 53;
   OCR1A = chipTops[3];
 
   // 5. Timer 2A on Pin 10 (8-bit timer)
   TCCR2A = _BV(COM2A0) | _BV(WGM21);
   TCCR2B = _BV(CS20);
-  chipTops[4] = 39;
+  chipTops[4] = mode21Bands ? 43 : 39;
   OCR2A  = chipTops[4];
 
   // 6. Timer 0A on Pin 13 (8-bit timer)
   TIMSK0 = 0; // Disable Arduino's millis() overflow ISR so zero interrupts fire
   TCCR0A = _BV(COM0A0) | _BV(WGM01);
   TCCR0B = _BV(CS00);
-  chipTops[5] = mode21Bands ? 39 : 24;
+  chipTops[5] = mode21Bands ? 43 : 24;
   OCR0A = chipTops[5];
 }
 
@@ -370,7 +364,7 @@ void loop() {
    _delay_us(300);
 
   if (mode21Bands) {
-    for (uint8_t band = 0; band < BANDS; band += 2) {
+    for (uint8_t band = 0; band < BANDS; band++) {
       float chip0, chip1, chip2, chip3, chip4, chip5;
       digitalWrite(STROBE_PIN, LOW);
       _delay_us(150);
@@ -380,9 +374,9 @@ void loop() {
       chip3 = (float) analogRead(A3);
       chip4 = (float) analogRead(A4);
       chip5 = (float) analogRead(A5);
-      rawValues[0][band] = rawValues[1][band+1] = (int) (((chip0 * chip1) / 1023.0) + 0.5);
-      rawValues[2][band] = rawValues[3][band+1] = (int) (((chip2 * chip3) / 1023.0) + 0.5);
-      rawValues[4][band] = rawValues[5][band+1] = (int) (((chip4 * chip5) / 1023.0) + 0.5);
+      rawValues[0][band] = rawValues[1][band] = (int) ((chip0 * chip1) / 512.0);
+      rawValues[2][band] = rawValues[3][band] = (int) ((chip2 * chip3) / 512.0);
+      rawValues[4][band] = rawValues[5][band] = (int) ((chip4 * chip5) / 512.0);
       digitalWrite(STROBE_PIN, HIGH);
       _delay_us(80);
     }
