@@ -54,12 +54,13 @@ distributing them evenly across the 42 frequency bands - did not produce the
 desired result. Some approaches failed because the blue LEDs were too dim;
 others produced a few rigid color bands without delivering the smooth color
 transitions of a real rainbow. Ultimately, a relatively sophisticated approach
-was chosen: In a first step, an Okhsv color space based on Björn Ottosson’s
-model was generated and converted to RGB. The result was then [shifted by 29.76
+was chosen: In a first step, an Okhsv color space based on [Björn Ottosson’s
+model](https://bottosson.github.io/posts/colorpicker/) was generated and
+converted to RGB. The result was then [shifted by 29.76
 degree](/utilities/buildrainbow.cpp#L146) to align pure red to the beginning of
 the spectrum, corrected for luminance and compressed for a smoother blue range.
-The [Rainbow Color Generator](/utilities/buildrainbow.cpp) is written in C++ and
-returns a statically initialized list of 42 color tuples in C syntax, which
+The [rainbow color generator](/utilities/buildrainbow.cpp) is written in C++ and
+returns a statically initialized array of 42 color tuples in C syntax, which
 simply is inserted into the [Arduino sketch](/arduino/audioanalyzer42.ino#L84).
 
 Please note that, despite best efforts, the 8-bit LEDs in the matrix used here
