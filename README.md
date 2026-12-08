@@ -61,7 +61,7 @@ and LEDs are set to yellow or red at high or very high amplitudes of the audio
 signal, respectively.
 
 The following preprocessor variables are available:
-### VERBOSE
+### VERBOSE (normally undefined)
 If defined, the serial output displays the configurations of the six timers, the
 resulting input frequencies of the filters, and the resulting center frequencies
 of all bandpass filters, including the number of the respective MSGEQ7 chip.
@@ -69,13 +69,13 @@ Otherwise, only the center frequencies and chip numbers are output in JSON
 format, so that these values can be used for the graphical representation of the
 filter response curves.
 
-### LEDTEST
+### LEDTEST (normally undefined)
 If defined, a 2-second LED test is displayed at the start.
 
-### MATRIX44x22
+### MATRIX44x22 (defined as needed)
 Must be defined if a 22x44 LED matrix is used instead of an 11x44 matrix.
 
-### RAINBOW
+### RAINBOW (normally defined)
 If defined, rainbow colors are displayed for the columns of the matrix;
 otherwise, green is used for all columns. In both cases, peak values are
 displayed in yellow and red.
