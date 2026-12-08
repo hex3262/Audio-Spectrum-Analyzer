@@ -35,7 +35,7 @@ offers and instead purchase the components from established, reputable dealers.
 ![PCB of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips](/pictures/Audio-Analyzer2-PCB.png)
 
 ## Required patch
-Since this project requires all six timers on the Arduino Mega, including
+Since this project requires all six timers of the Arduino Mega, including
 timer0, but timer0 is used by some timing functions such as micros() and
 delayMicroseconds(), these functions cannot be used here. In addition, all
 libraries must be checked and, if necessary, modified to prevent the use of
