@@ -45,7 +45,42 @@ https://github.com/adafruit/Adafruit_NeoPixel/compare/master...hex3262:Adafruit_
 must be applied. Once this is taken into account, the interrupt for [timer0 can
 be disabled](/arduino/audioanalyzer42.ino#L246), and timer0 can be used freely.
 
-## LED columns in rainbow colors
+## Arduino sketch
+After the six timers have been configured as described above, the program enters
+loop mode, in which the analog outputs of the six filter chips are read
+sequentially and stored in a repeating seven-step loop for the seven frequency
+bands, resulting in 42 analog values per loop cycle. Using a hardware jumper,
+the board can be switched to 21-band mode; in this case, the analog signal is
+still sent to six filters, but in three pairs of two filters each with the same
+frequency. The resulting analog values of the filters with the same frequency
+are then squared to increase the filters’ Q-factor from 1.0 (6 dB/octave) to
+2.0 (12 dB/octave). Subsequently, the analog values are further processed, for
+example, to filter out the noise component. When mapping the analog values to
+the LED matrix, the serpentine pattern of the LED strip is taken into account,
+and LEDs are set to yellow or red at high or very high amplitudes of the audio
+signal, respectively.
+
+The following preprocessor variables are available:
+### VERBOSE
+If defined, the serial output displays the configurations of the six timers, the
+resulting input frequencies of the filters, and the resulting center frequencies
+of all bandpass filters, including the number of the respective MSGEQ7 chip.
+Otherwise, only the center frequencies and chip numbers are output in JSON
+format, so that these values can be used for the graphical representation of the
+filter response curves.
+
+### LEDTEST
+If defined, a 2-second LED test is displayed at the start.
+
+### MATRIX44x22
+Must be defined if a 22x44 LED matrix is used instead of an 11x44 matrix.
+
+### RAINBOW
+If defined, rainbow colors are displayed for the columns of the matrix;
+otherwise, green is used for all columns. In both cases, peak values are
+displayed in yellow and red.
+
+## A few notes on the rainbow-colored LED columns
 It was decided to display the spectrum in flowing rainbow colors similar to what
 some commercial audio spectrum analyzers offer. However, this proved to be less
 straightforward than initially assumed, since the obvious approach - using the
