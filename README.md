@@ -1,4 +1,4 @@
-# Audio-Spectrum-Analyzer
+# Audio Spectrum Analyzer
 Hardware and software for a 42-band audio spectrum analyzer based on Arduino Mega and MSGEQ7 filter chips
 
 ## Schematics
@@ -46,17 +46,18 @@ must be applied. Once this is taken into account, the interrupt for [timer0 can
 be disabled](/arduino/audioanalyzer42.ino#L229), and timer0 can be used freely.
 
 ## LED columns in rainbow colors
-It was decided to display the spectrum in flowing rainbow colors similar to
-what some commercial audio spectrum analyzers offer. However, this proved to be
-less straightforward than initially assumed, since the obvious approach - using
-the seven colors of the rainbow, creating linear color transitions between them,
-and distributing them evenly across the 42 frequency bands - did not produce the
+It was decided to display the spectrum in flowing rainbow colors similar to what
+some commercial audio spectrum analyzers offer. However, this proved to be less
+straightforward than initially assumed, since the obvious approach - using the
+seven colors of the rainbow, creating linear color transitions between them, and
+distributing them evenly across the 42 frequency bands - did not produce the
 desired result. Some approaches failed because the blue LEDs were too dim;
 others produced a few rigid color bands without delivering the smooth color
 transitions of a real rainbow. Ultimately, a relatively sophisticated approach
 was chosen: In a first step, an Okhsv color space based on Björn Ottosson’s
-model was generated and converted to RGB. The result was then corrected for
-luminance and compressed. The [Rainbow Color
-Generator](/utilities/buildrainbow.cpp) is written in C++ and returns a
-statically initialized list of 42 color tuples in C syntax, which simply needs
-to be inserted into the [Arduino sketch](/arduino/audioanalyzer42.ino#L84).
+model was generated and converted to RGB. The result was then [shifted by 29.76
+degree](/utilities/buildrainbow.cpp#L146) to align pure red to the beginning of
+the spectrum, corrected for luminance and compressed for a smoother blue range.
+The [Rainbow Color Generator](/utilities/buildrainbow.cpp) is written in C++ and
+returns a statically initialized list of 42 color tuples in C syntax, which
+simply is inserted into the [Arduino sketch](/arduino/audioanalyzer42.ino#L84).
