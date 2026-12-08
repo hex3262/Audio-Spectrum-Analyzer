@@ -61,3 +61,8 @@ the spectrum, corrected for luminance and compressed for a smoother blue range.
 The [Rainbow Color Generator](/utilities/buildrainbow.cpp) is written in C++ and
 returns a statically initialized list of 42 color tuples in C syntax, which
 simply is inserted into the [Arduino sketch](/arduino/audioanalyzer42.ino#L84).
+
+Please note that, despite best efforts, the 8-bit LEDs in the matrix used here
+cannot display shades of orange or pink at luminance-regulated brightness; as a
+result, there are unavoidable abrupt transitions from red to yellow at the
+beginning and from pink to red at the end of the spectrum.
