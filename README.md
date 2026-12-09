@@ -111,7 +111,7 @@ cannot display shades of orange or pink at luminance-regulated brightness; as a
 result, there are unavoidable abrupt transitions from red to yellow at the
 beginning and from pink to red at the end of the spectrum.
 
-## Optional 21-bands mode with experimentally increased filter by software slope to 12 dB/octave
+## Optional 21-bands mode with experimentally increased filter slope to 12 dB/octave by software
 To investigate the effects of combining the output signals from two filters to
 increase the filter slope or improve quality, a hardware jumper on the circuit
 board can be set to switch to 21-band mode, in which two consecutive LED columns
