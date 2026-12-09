@@ -11,6 +11,7 @@
 //#define VERBOSE
 //#define LEDTEST
 //#define MATRIX44x22
+//#define Q2
 #define RAINBOW
 
 #ifdef MATRIX44x22
@@ -365,18 +366,24 @@ void loop() {
 
   if (mode21Bands) {
     for (uint8_t band = 0; band < BANDS; band++) {
-      float chip0, chip1, chip2, chip3, chip4, chip5;
+      uint32_t chip0, chip1, chip2, chip3, chip4, chip5;
       digitalWrite(STROBE_PIN, LOW);
       _delay_us(150);
-      chip0 = (float) analogRead(A0);
-      chip1 = (float) analogRead(A1);
-      chip2 = (float) analogRead(A2);
-      chip3 = (float) analogRead(A3);
-      chip4 = (float) analogRead(A4);
-      chip5 = (float) analogRead(A5);
-      rawValues[0][band] = rawValues[1][band] = (int) ((chip0 * chip1) / 512.0);
-      rawValues[2][band] = rawValues[3][band] = (int) ((chip2 * chip3) / 512.0);
-      rawValues[4][band] = rawValues[5][band] = (int) ((chip4 * chip5) / 512.0);
+      chip0 = analogRead(A0);
+      chip1 = analogRead(A1);
+      chip2 = analogRead(A2);
+      chip3 = analogRead(A3);
+      chip4 = analogRead(A4);
+      chip5 = analogRead(A5);
+#ifdef Q2
+      rawValues[0][band] = rawValues[1][band] = (chip0 * chip1) / 700;
+      rawValues[2][band] = rawValues[3][band] = (chip2 * chip3) / 700;
+      rawValues[4][band] = rawValues[5][band] = (chip4 * chip5) / 700;
+#else
+      rawValues[0][band] = rawValues[1][band] = (chip0 + chip1) / 2;
+      rawValues[2][band] = rawValues[3][band] = (chip2 + chip3) / 2;
+      rawValues[4][band] = rawValues[5][band] = (chip4 + chip5) / 2;
+#endif
       digitalWrite(STROBE_PIN, HIGH);
       _delay_us(80);
     }

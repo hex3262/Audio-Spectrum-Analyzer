@@ -10,6 +10,7 @@ distribution are created across the entire range of audio frequencies
 perceptible to humans&mdash;though with a few gaps at the lower and upper ends.
 
 ![Schematic of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips](/pictures/Audio-Analyzer2-Schematic.png)
+*Schematic of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips*
 
 ## Band pass filter characteristics
 When the [Arduino Mega starts up](/arduino/audioanalyzer42.ino#L320), the
@@ -23,6 +24,7 @@ individual chip-related filter curves can be toggled (Git prevents code included
 in SVG files from being executed).
 
 ![A total of 42 band pass filters realized by six MSGEQ7 chips](/graphics/bandpasscurves.svg)
+*A total of 42 band pass filters realized by six MSGEQ7 chips*
 
 ## PCB
 A circuit board for an Arduino Mega shield was designed using KiCad, and all
@@ -32,7 +34,8 @@ challenge is obtaining MSGEQ7 filter chips, as unscrupulous dealers often sell
 counterfeit devices. It is therefore best to avoid suspiciously low-priced
 offers and instead purchase the components from established, reputable dealers.
 
-![PCB of the 42-bands audio analyzer with Arduino Mega and MSGEQ7 chips](/pictures/Audio-Analyzer2-PCB.png)
+![PCB of the 42-bands audio analyzer for Arduino Mega and with MSGEQ7 chips](/pictures/Audio-Analyzer2-PCB.png)
+*PCB of the 42-bands audio analyzer for Arduino Mega and with MSGEQ7 chips*
 
 ## Required patch
 Since this project requires all six timers of the Arduino Mega, including
@@ -50,15 +53,16 @@ After the six timers have been configured as described above, the program enters
 loop mode, in which the analog outputs of the six filter chips are read
 sequentially and stored in a repeating seven-step loop for the seven frequency
 bands, resulting in 42 analog values per loop cycle. Using a hardware jumper,
-the board can be switched to 21-band mode; in this case, the analog signal is
-still sent to six filters, but in three pairs of two filters each with the same
-frequency. The resulting analog values of the filters with the same frequency
-are then squared to increase the filters’ Q-factor from 1.0 (6 dB/octave) to
-2.0 (12 dB/octave). Subsequently, the analog values are further processed, for
-example, to filter out the noise component. When mapping the analog values to
-the LED matrix, the serpentine pattern of the LED strip is taken into account,
-and LEDs are set to yellow or red at high or very high amplitudes of the audio
-signal, respectively.
+the board can be switched to experimental 21-band mode (see below); in this
+case, the analog signal is still sent to six filters, but in three pairs of two
+filters each with the same frequency. The resulting analog values of the filters
+with the same frequency are then squared to increase the slope of the filters
+from 6 dB/octave to 12 dB/octave. Alternatively, if Q2 is undefined, just the
+average is calculated. Subsequently, the analog values are further processed,
+for example, to filter out the noise component. When mapping the analog values
+to the LED matrix, the serpentine pattern of the LED strip is taken into
+account, and LEDs are set to yellow or red at high or very high amplitudes of
+the audio signal, respectively.
 
 The following preprocessor variables are available:
 ### VERBOSE (normally undefined)
@@ -74,6 +78,10 @@ If defined, a 2-second LED test is displayed at the start.
 
 ### MATRIX44x22 (defined as needed)
 Must be defined if a 22x44 LED matrix is used instead of an 11x44 matrix.
+
+### Q2 (experimental, normally undefined)
+Experimental setup to test the effect of increasing the filter slope to 12
+dB/octave.
 
 ### RAINBOW (normally defined)
 If defined, rainbow colors are displayed for the columns of the matrix;
@@ -102,3 +110,22 @@ Please note that, despite best efforts, the 8-bit LEDs in the matrix used here
 cannot display shades of orange or pink at luminance-regulated brightness; as a
 result, there are unavoidable abrupt transitions from red to yellow at the
 beginning and from pink to red at the end of the spectrum.
+
+## Optional 21-bands mode with experimentally increased filter by software slope to 12 dB/octave
+To investigate the effects of combining the output signals from two filters to
+increase the filter slope or improve quality, a hardware jumper on the circuit
+board can be set to switch to 21-band mode, in which two consecutive LED columns
+each display the same filter output amplitude. In addition, a preprocessor
+variable is used to select between 12 dB/octave or averaged 6 dB/octave filters.
+The resulting band pass filter characteristics are shown below.
+
+![A total of 21 band pass filters with a slope of 12 dB/octave realized by six MSGEQ7 chips](/graphics/bandpasscurves-bands21-Q2.svg)
+*A total of 21 band pass filters with a slope of 12 dB/octave realized by six MSGEQ7 chips*
+
+![A total of 21 band pass filters with a averaged slope of 6 dB/octave realized by six MSGEQ7 chips](/graphics/bandpasscurves-bands21-Q1.svg)
+*A total of 21 band pass filters with a averaged slope of 6 dB/octave realized by six MSGEQ7 chips*
+
+However, it should be noted that the 21-band mode is purely experimental and
+does not offer the same, virtually ripple-free filter quality as the full
+42-band mode, which is the recommended normal operating mode for this audio
+spectrum analyzer.
