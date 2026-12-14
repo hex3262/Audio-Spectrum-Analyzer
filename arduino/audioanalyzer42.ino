@@ -50,11 +50,6 @@
 #define TOTAL_BANDS (CHIPS * BANDS)
 #define NOISE_MARGIN 25   // Extra headroom above idle DC offset + filter bleed
 
-struct Point {
-  char x, y;
-  char r, g, b;
-  bool active;
-};
 struct TopPoint {
   int position;
   int peakpause;
@@ -400,12 +395,29 @@ void loop() {
 #else
       digitalWrite(STROBE_PIN, LOW);
       _delay_us(150);
+#ifdef Q2
+      uint32_t chip0, chip1, chip2, chip3, chip4, chip5;
+      chip0 = analogRead(A0);
+      chip1 = analogRead(A1);
+      chip2 = analogRead(A2);
+      chip3 = analogRead(A3);
+      chip4 = analogRead(A4);
+      chip5 = analogRead(A5);
+
+      rawValues[0][band] = (chip0 * chip0) / 700;
+      rawValues[1][band] = (chip1 * chip1) / 700;
+      rawValues[2][band] = (chip2 * chip2) / 700;
+      rawValues[3][band] = (chip3 * chip3) / 700;
+      rawValues[4][band] = (chip4 * chip4) / 700;
+      rawValues[5][band] = (chip5 * chip5) / 700;
+#else
       rawValues[0][band] = analogRead(A0);
       rawValues[1][band] = analogRead(A1);
       rawValues[2][band] = analogRead(A2);
       rawValues[3][band] = analogRead(A3);
       rawValues[4][band] = analogRead(A4);
       rawValues[5][band] = analogRead(A5);
+#endif
       digitalWrite(STROBE_PIN, HIGH);
       _delay_us(80);
 #endif
